@@ -119,7 +119,9 @@ if x is not None and y is not None:
         elif regression_method == "SR3 Trimming":
             y_pred, beta_pred, _, _ = sr3_trimming.power_fit(x, y)
 
-    mse = np.mean((y - y_pred) ** 2)
+    mask = np.ones(len(y), dtype=bool)
+    mask[outlier_idx] = False
+    mse = np.mean((y[mask] - y_pred[mask]) ** 2)
 
 
     # exibir resultados
