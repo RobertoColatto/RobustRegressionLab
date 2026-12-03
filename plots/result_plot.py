@@ -30,12 +30,29 @@ def imported_data_result_plot(beta_pred):
         st.write(rf"$\hat{{\beta_{i}}} = {b:.4f}$")
 
 
-def graphic_plot(x, y, y_pred):
+def graphic_plot(x, y, y_pred, model_type):
     x_sorted = x[np.argsort(x)]
     y_pred_sorted = y_pred[np.argsort(x)]
 
+    colors = {
+        "OLS": "#E63946",
+        "SR3": "#457B9D",
+        "Huber": "#2A9D8F",
+        "OLS-Trimming": "#E9A23B",
+        "SR3-Trimming": "#9B5DE5"
+    }
+
     fig, ax = plt.subplots()
-    ax.scatter(x, y, label="Dados")
-    ax.plot(x_sorted, y_pred_sorted, color="red", linewidth=3, label="Regressão")
+
+    ax.scatter(x, y, label="Dados", color="#777777")
+
+    ax.plot(
+        x_sorted,
+        y_pred_sorted,
+        color=colors.get(model_type, "red"),
+        linewidth=3,
+        label=model_type
+    )
+
     ax.legend()
     st.pyplot(fig)

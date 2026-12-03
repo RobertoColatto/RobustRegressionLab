@@ -127,7 +127,7 @@ if x is not None and y is not None:
     else:
         imported_data_result_plot(beta_pred)
 
-    graphic_plot(x, y, y_pred)
+    graphic_plot(x, y, y_pred, regression_method)
 
 
 st.sidebar.header("Método de regressão")
