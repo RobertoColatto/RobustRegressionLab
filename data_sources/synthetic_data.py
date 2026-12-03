@@ -3,7 +3,15 @@ import numpy as np
 
 
 def synthetic_data_source():
-    rng = np.random.default_rng(42)
+    seed = st.sidebar.number_input(
+        "Seed",
+        min_value=0,
+        max_value=999999,
+        value=42,
+        step=1
+    )
+
+    rng = np.random.default_rng(int(seed))
 
     st.header("Dados sintéticos")
 
