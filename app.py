@@ -119,6 +119,8 @@ if x is not None and y is not None:
         elif regression_method == "SR3 Trimming":
             y_pred, beta_pred, _, _ = sr3_trimming.power_fit(x, y)
 
+    mse = np.mean((y - y_pred) ** 2)
+
 
     # exibir resultados
     if data_source == "Gerar dados sintéticos":
@@ -127,6 +129,7 @@ if x is not None and y is not None:
     else:
         imported_data_result_plot(beta_pred)
 
+    regression_metrics_plot(mse)
     graphic_plot(x, y, y_pred, regression_method)
 
 

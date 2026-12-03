@@ -56,3 +56,7 @@ def graphic_plot(x, y, y_pred, regression_method):
 
     ax.legend()
     st.pyplot(fig)
+
+def regression_metrics_plot(mse):
+    st.write("### Métricas do modelo")
+    st.write(f"**MSE:** {mse:.4f}")
