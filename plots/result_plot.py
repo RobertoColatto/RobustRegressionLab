@@ -30,7 +30,7 @@ def imported_data_result_plot(beta_pred):
         st.write(rf"$\hat{{\beta_{i}}} = {b:.4f}$")
 
 
-def graphic_plot(x, y, y_pred, model_type):
+def graphic_plot(x, y, y_pred, regression_method):
     x_sorted = x[np.argsort(x)]
     y_pred_sorted = y_pred[np.argsort(x)]
 
@@ -49,9 +49,9 @@ def graphic_plot(x, y, y_pred, model_type):
     ax.plot(
         x_sorted,
         y_pred_sorted,
-        color=colors.get(model_type, "red"),
+        color=colors.get(regression_method, "red"),
         linewidth=3,
-        label=model_type
+        label=regression_method
     )
 
     ax.legend()
