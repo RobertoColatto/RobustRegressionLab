@@ -38,8 +38,8 @@ def graphic_plot(x, y, y_pred, model_type):
         "OLS": "#E63946",
         "SR3": "#457B9D",
         "Huber": "#2A9D8F",
-        "OLS-Trimming": "#E9A23B",
-        "SR3-Trimming": "#9B5DE5"
+        "OLS Trimming": "#E9A23B",
+        "SR3 Trimming": "#9B5DE5"
     }
 
     fig, ax = plt.subplots()
